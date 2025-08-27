@@ -1,0 +1,332 @@
+/* ========== 共通リセットとベーススタイル ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+  padding: 20px;
+  line-height: 1.8;
+  font-size: 16px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ========== コンテナ ========== */
+.container {
+  max-width: 960px;
+  margin: 40px auto;
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.container:hover {
+  transform: translateY(-2px);
+}
+
+/* ========== 見出し ========== */
+h1 {
+  text-align: center;
+  font-size: 2.4em;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+h2 {
+  color: #34495e;
+  font-size: 1.5em;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 10px;
+}
+
+/* ========== ラベル・フォーム ========== */
+form p {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #555;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="datetime-local"],
+input[type="date"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+  transition: border-color 0.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* ========== ボタン ========== */
+.button,
+input[type="submit"] {
+  background: linear-gradient(to right, #007bff, #339cff);
+  border: none;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  display: inline-block;
+  text-align: center;
+}
+
+.button:hover,
+input[type="submit"]:hover {
+  background: linear-gradient(to right, #0056b3, #2a7bd4);
+  transform: scale(1.03);
+}
+
+/* バリエーション */
+.button.secondary {
+  background: #6c757d;
+}
+
+.button.secondary:hover {
+  background: #5a6268;
+}
+
+.button.danger {
+  background: #dc3545;
+}
+
+.button.danger:hover {
+  background: #c82333;
+}
+
+.button.check-in {
+  background: #28a745;
+}
+
+.button.check-in:hover {
+  background: #218838;
+}
+
+.button.check-out {
+  background: #dc3545;
+}
+
+.button.check-out:hover {
+  background: #c82333;
+}
+
+/* ========== メッセージ表示 ========== */
+.error-message {
+  color: #dc3545;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+.success-message {
+  color: #28a745;
+  font-size: 1.1em;
+  margin-top: 20px;
+  padding: 15px;
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 5px;
+  text-align: center;
+}
+
+/* ========== テーブル ========== */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 20px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+th, td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+th {
+  background: #007bff;
+  color: #fff;
+}
+
+tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+tr:hover {
+  background: #f1f1f1;
+}
+
+/* ========== テーブル内ボタン群 ========== */
+.table-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.table-actions .button {
+  padding: 8px 12px;
+  font-size: 0.9em;
+  margin: 0;
+}
+
+/* ========== フォームのフィルター・検索 ========== */
+.filter-form,
+.search-sort-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  align-items: flex-end;
+}
+
+.filter-form div,
+.search-sort-form div {
+  flex: 1;
+  min-width: 150px;
+}
+
+.filter-form button,
+.search-sort-form button {
+  flex-shrink: 0;
+  padding: 10px 20px;
+}
+
+/* ========== 勤怠サマリー ========== */
+.summary-table {
+  margin-top: 20px;
+  margin-bottom: 30px;
+  width: auto;
+}
+
+.summary-table th {
+  background-color: #e9f5ff;
+  color: #0056b3;
+}
+
+/* ========== ユーザーフォーム ========== */
+.user-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.user-form .button-group {
+  grid-column: 1 / 3;
+}
+
+/* ========== ナビゲーション ========== */
+.main-nav {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.main-nav a {
+  background: none;
+  color: #007bff;
+  border: 2px solid #007bff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  margin: 0 5px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.main-nav a:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+/* ========== 従業員用サイズ調整 ========== */
+.employee .container table {
+  font-size: 1.1em;
+}
+
+.employee .button.check-in,
+.employee .button.check-out {
+  padding: 14px 28px;
+  font-size: 1.2em;
+}
+
+/* ========== ダークモード対応 ========== */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #121212;
+    color: #e0e0e0;
+  }
+
+  .container {
+    background-color: #1e1e1e;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  input, textarea, select {
+    background-color: #2b2b2b;
+    color: #fff;
+    border-color: #444;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: #339cff;
+  }
+
+  .button,
+  input[type="submit"] {
+    background: linear-gradient(to right, #339cff, #007bff);
+  }
+
+  .button:hover,
+  input[type="submit"]:hover {
+    background: linear-gradient(to right, #2a7bd4, #0056b3);
+  }
+
+  table {
+    background-color: #2b2b2b;
+    color: #e0e0e0;
+  }
+
+  th {
+    background-color: #3a3a3a;
+    color: #fff;
+  }
+
+  tr:nth-child(even) {
+    background-color: #1e1e1e;
+  }
+
+  tr:hover {
+    background-color: #333;
+  }
+}
