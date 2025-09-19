@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <title>管理者メニュー</title>
-    <link rel="stylesheet"href="${pageContext.request.contextPath}/style.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/style.css">
 </head>
 <body>
 <div class="container">
@@ -16,12 +16,14 @@
         <a href="users?action=list">ユーザー管理</a>
         <a href="logout">ログアウト</a>
     </div>
+
     <c:if test="${not empty sessionScope.successMessage}">
         <p class="success-message">
             <c:out value="${sessionScope.successMessage}" />
         </p>
         <c:remove var="successMessage" scope="session" />
     </c:if>
+
     <h2>勤怠履歴</h2>
     <form action="attendance" method="get" class="filter-form">
         <input type="hidden" name="action" value="filter">
@@ -39,30 +41,35 @@
         </div>
         <button type="submit" class="button">フィルタ</button>
     </form>
+
     <p class="error-message"><c:out value="${errorMessage}" /></p>
+
     <a href="attendance?action=export_csv&filterUserId=${param.filterUserId}&startDate=${param.startDate}&endDate=${param.endDate}" class="button">
         勤怠履歴を CSV エクスポート
     </a>
+
     <h3>勤怠サマリー (合計労働時間)</h3>
     <table class="summary-table">
         <thead>
-            <tr>
-                <th>ユーザーID</th>
-                <th>合計労働時間 (時間)</th>
-            </tr>
+        <tr>
+            <th>ユーザーID</th>
+            <th>合計労働時間 (時間)</th>
+        </tr>
         </thead>
         <tbody>
-            <c:forEach var="entry" items="${totalHoursByUser}">
-                <tr>
-                    <td>${entry.key}</td>
-                    <td>${entry.value}</td>
-                </tr>
-            </c:forEach>
-            <c:if test="${empty totalHoursByUser}">
-                <tr><td colspan="2">データがありません。</td></tr>
-            </c:if>
+        <c:forEach var="entry" items="${totalHoursByUser}">
+            <tr>
+                <td>${entry.key}</td>
+                <td>${entry.value}</td>
+            </tr>
+        </c:forEach>
+        <c:if test="${empty totalHoursByUser}">
+            <tr><td colspan="2">データがありません。</td></tr>
+        </c:if>
         </tbody>
     </table>
+
+
     <h3>月別勤怠グラフ (簡易版)</h3>
     <h4>月別合計労働時間</h4>
     <pre>
@@ -71,6 +78,7 @@ ${entry.key}: <c:forEach begin="1" end="${entry.value / 5}">*</c:forEach> ${entr
 </c:forEach>
 <c:if test="${empty monthlyWorkingHours}">データがありません。</c:if>
     </pre>
+
     <h4>月別出勤日数</h4>
     <pre>
 <c:forEach var="entry" items="${monthlyCheckInCounts}">
@@ -78,39 +86,45 @@ ${entry.key}: <c:forEach begin="1" end="${entry.value}">■</c:forEach> ${entry.
 </c:forEach>
 <c:if test="${empty monthlyCheckInCounts}">データがありません。</c:if>
     </pre>
+
     <h3>詳細勤怠履歴</h3>
     <table>
         <thead>
-            <tr>
-                <th>従業員 ID</th>
-                <th>出勤時刻</th>
-                <th>退勤時刻</th>
-                <th>操作</th>
-            </tr>
+        <tr>
+            <th>従業員 ID</th>
+            <th>出勤時刻</th>
+            <th>退勤時刻</th>
+            <th>勤務時間</th>
+            <th>残業時間</th>
+            <th>操作</th>
+        </tr>
         </thead>
         <tbody>
-            <c:forEach var="att" items="${allAttendanceRecords}">
-                <tr>
-                    <td>${att.userId}</td>
-                    <td>${att.checkInTime}</td>
-                    <td>${att.checkOutTime}</td>
-                    <td class="table-actions">
-                        <form action="attendance" method="post" style="display:inline;">
-                            <input type="hidden" name="action" value="delete_manual">
-                            <input type="hidden" name="userId" value="${att.userId}">
-                            <input type="hidden" name="checkInTime" value="${att.checkInTime}">
-                            <input type="hidden" name="checkOutTime" value="${att.checkOutTime}">
-                            <input type="submit" value="削除" class="button danger"
-                                   onclick="return confirm('本当にこの勤怠記録を削除しますか？');">
-                        </form>
-                    </td>
-                </tr>
-            </c:forEach>
-            <c:if test="${empty allAttendanceRecords}">
-                <tr><td colspan="4">データがありません。</td></tr>
-            </c:if>
+        <c:forEach var="att" items="${allAttendanceRecords}">
+            <tr>
+                <td>${att.userId}</td>
+                <td>${att.formattedCheckInTime}</td>
+                <td>${att.formattedCheckOutTime}</td>
+                <td>${att.workHoursDisplay}</td>
+                <td>${att.overtimeDisplay}</td>
+                <td class="table-actions">
+                    <form action="attendance" method="post" style="display:inline;">
+                        <input type="hidden" name="action" value="delete_manual">
+                        <input type="hidden" name="userId" value="${att.userId}">
+                        <input type="hidden" name="checkInTime" value="${att.checkInTime}">
+                        <input type="hidden" name="checkOutTime" value="${att.checkOutTime}">
+                        <input type="submit" value="削除" class="button danger"
+                               onclick="return confirm('本当にこの勤怠記録を削除しますか？');">
+                    </form>
+                </td>
+            </tr>
+        </c:forEach>
+        <c:if test="${empty allAttendanceRecords}">
+            <tr><td colspan="6">データがありません。</td></tr>
+        </c:if>
         </tbody>
     </table>
+
     <h2>勤怠記録の手動追加</h2>
     <form action="attendance" method="post">
         <input type="hidden" name="action" value="add_manual">

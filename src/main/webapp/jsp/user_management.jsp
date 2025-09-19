@@ -3,9 +3,10 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <meta charset="UTF-8">
     <title>ユーザー管理</title>
-   <link rel="stylesheet"href="${pageContext.request.contextPath}/style.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/style.css">
 </head>
 <body>
 <div class="container">
@@ -22,21 +23,23 @@
     </c:if>
     <h2>ユーザー追加/編集</h2>
     <form action="users" method="post" class="user-form">
-        <input type="hidden" name="action"
-            value="<c:choose>
-                      <c:when test='${userToEdit != null}'>update</c:when>
-                      <c:otherwise>add</c:otherwise>
-                   </c:choose>">
-        <c:if test="${userToEdit != null}">
-            <input type="hidden" name="username" value="${userToEdit.username}">
-        </c:if>
+        <!-- action の切り替えを JSTL で正しく分ける -->
+        <c:choose>
+            <c:when test="${userToEdit != null}">
+                <input type="hidden" name="action" value="update">
+                <input type="hidden" name="username" value="${userToEdit.username}">
+            </c:when>
+            <c:otherwise>
+                <input type="hidden" name="action" value="add">
+            </c:otherwise>
+        </c:choose>
         <label for="username">ユーザーID:</label>
         <input type="text" id="username" name="username"
-            value="<c:out value='${userToEdit.username}'/>"
-            <c:if test="${userToEdit != null}">readonly</c:if> required>
+               value="<c:out value='${userToEdit.username}'/>"
+               <c:if test="${userToEdit != null}">readonly</c:if> required>
         <label for="password">パスワード:</label>
         <input type="password" id="password" name="password"
-            <c:if test="${userToEdit == null}">required</c:if>>
+               <c:if test="${userToEdit == null}">required</c:if>>
         <c:if test="${userToEdit != null}">
             <p class="error-message">
                 ※編集時はパスワードは変更されません。リセットする場合は別途操作してください。
@@ -50,20 +53,21 @@
         <p>
             <label for="enabled">アカウント有効:</label>
             <input type="checkbox" id="enabled" name="enabled" value="true"
-                <c:if test="${userToEdit == null || userToEdit.enabled}">checked</c:if>>
+                   <c:if test="${userToEdit == null || userToEdit.enabled}">checked</c:if>>
         </p>
         <div class="button-group">
-            <input type="submit" value="<c:choose>
-                                            <c:when test='${userToEdit != null}'>更新</c:when>
-                                            <c:otherwise>追加</c:otherwise>
-                                        </c:choose>">
+            <input type="submit"
+                   value="<c:choose>
+                              <c:when test='${userToEdit != null}'>更新</c:when>
+                              <c:otherwise>追加</c:otherwise>
+                          </c:choose>">
             <c:if test="${userToEdit != null}">
                 <form action="users" method="post" style="display:inline;">
                     <input type="hidden" name="action" value="reset_password">
                     <input type="hidden" name="username" value="${userToEdit.username}">
                     <input type="hidden" name="newPassword" value="password">
-                    <input type="submit" value="パスワードリセット" class="button secondary"
-                        onclick="return confirm('本当にパスワードをリセットしますか？（デフォルトパスワード: password）');">
+                    <input type="submit" value="パスワードリセット" class="small-button"
+                           onclick="return confirm('本当にパスワードをリセットしますか？（デフォルトパスワード: password）');">
                 </form>
             </c:if>
         </div>
@@ -90,18 +94,18 @@
                             <input type="hidden" name="username" value="${u.username}">
                             <input type="hidden" name="enabled" value="${!u.enabled}">
                             <input type="submit"
-                                value="<c:choose>
-                                          <c:when test='${u.enabled}'>無効化</c:when>
-                                          <c:otherwise>有効化</c:otherwise>
-                                       </c:choose>"
-                                class="button <c:choose>
-                                                    <c:when test='${u.enabled}'>danger</c:when>
-                                                    <c:otherwise>secondary</c:otherwise>
-                                                </c:choose>"
-                                onclick="return confirm('本当にこのユーザーを<c:choose>
-                                                            <c:when test='${u.enabled}'>無効</c:when>
-                                                            <c:otherwise>有効</c:otherwise>
-                                                        </c:choose>にしますか？');">
+                                   value="<c:choose>
+                                              <c:when test='${u.enabled}'>無効化</c:when>
+                                              <c:otherwise>有効化</c:otherwise>
+                                          </c:choose>"
+                                   class="button <c:choose>
+                                                     <c:when test='${u.enabled}'>danger</c:when>
+                                                     <c:otherwise>secondary</c:otherwise>
+                                                 </c:choose>"
+                                   onclick="return confirm('本当にこのユーザーを<c:choose>
+                                                               <c:when test='${u.enabled}'>無効</c:when>
+                                                               <c:otherwise>有効</c:otherwise>
+                                                           </c:choose>にしますか？');">
                         </form>
                     </td>
                     <td class="table-actions">
@@ -110,7 +114,7 @@
                             <input type="hidden" name="action" value="delete">
                             <input type="hidden" name="username" value="${u.username}">
                             <input type="submit" value="削除" class="button danger"
-                                onclick="return confirm('本当にこのユーザーを削除しますか？');">
+                                   onclick="return confirm('本当にこのユーザーを削除しますか？');">
                         </form>
                     </td>
                 </tr>
